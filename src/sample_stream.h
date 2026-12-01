@@ -13,13 +13,13 @@ public:
 
   [[nodiscard]] int Stop() const;
 
-  static void OnSample(unsigned char *buf, uint32_t len, void *ctx);
-
-  void PrintSamples(const std::vector<uint8_t>& samples);
+    std::vector<uint8_t>& GetStream();
 
 private:
   Device device_;
+ std::vector<uint8_t> sample_buffer_;
 
+  static void OnSample(unsigned char *buf, uint32_t len, void *ctx);
 };
 
 #endif  // DSP_SRC_SAMPLE_STREAM_H_

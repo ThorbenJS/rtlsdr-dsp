@@ -4,10 +4,11 @@
 
 #ifndef DSP_SAMPLE_RADIO_H
 #define DSP_SAMPLE_RADIO_H
+#include "sample_stream.h"
 
 class SampleRadio {
 public:
-  SampleRadio();
+  explicit SampleRadio() = default;
 };
 
 #endif  // DSP_SAMPLE_RADIO_H

@@ -5,7 +5,9 @@ add_executable(dsp
   sample_stream.cc
         miniaudio.cc
         sample_radio.cc
-        sample_radio.h)
+        sample_radio.h
+        IQconverter.cc
+        IQconverter.h)
 
 # Headers are included by their path from the repo root: #include "src/device.h"
 target_include_directories(dsp PRIVATE ${PROJECT_SOURCE_DIR})
