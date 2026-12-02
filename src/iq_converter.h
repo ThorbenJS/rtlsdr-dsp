@@ -18,7 +18,7 @@ public:
   std::vector<std::complex<double>>& Process(const std::vector<uint8_t>& buf);
 
 private:
-  std::vector<std::complex<double>> buf_complex_;
+  std::vector<std::complex<double>> buf_;
 };
 
 #endif  // DSP_IQCONVERTER_H
