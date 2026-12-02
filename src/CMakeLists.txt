@@ -9,7 +9,9 @@ add_executable(dsp
         iq_converter.cc
         iq_converter.h
         frequency_shifter.cc
-        frequency_shifter.h)
+        frequency_shifter.h
+        signal_visualizer.cc
+        signal_visualizer.h)
 
 # Headers are included by their path from the repo root: #include "src/device.h"
 target_include_directories(dsp PRIVATE ${PROJECT_SOURCE_DIR})
