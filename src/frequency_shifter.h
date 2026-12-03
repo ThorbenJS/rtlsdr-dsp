@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <vector>
 
+
 class FrequencyShifter {
 public:
   FrequencyShifter(
@@ -20,7 +21,7 @@ public:
 private:
   double center_hz_;
   double source_hz_;
-  uint32_t sample_rate_;
+  uint32_t sample_rate_hz_;
 };
 
 #endif  // DSP_FREQUENCY_SHIFTER_H
