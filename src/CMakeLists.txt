@@ -11,7 +11,12 @@ add_executable(dsp
         frequency_shifter.cc
         frequency_shifter.h
         signal_visualizer.cc
-        signal_visualizer.h)
+        signal_visualizer.h
+        low_pass_filter.cc
+        low_pass_filter.h
+        utility.cc
+        utility.h
+)
 
 # Headers are included by their path from the repo root: #include "src/device.h"
 target_include_directories(dsp PRIVATE ${PROJECT_SOURCE_DIR})

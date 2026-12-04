@@ -11,14 +11,14 @@
 // Takes a buffer of I/Q samples (std::vector) and turns it into a vector of
 // complex numbers of type float. And so a single I/Q sample pair then becomes a
 // complex number with both components (I and Q) being floats between -1 and 1.
-class iq_converter {
+class IqConverter {
 public:
-  iq_converter() = default;
+  IqConverter() = default;
 
-  std::vector<std::complex<double>>& Process(const std::vector<uint8_t>& buf);
+  std::vector<std::complex<float>>& Process(const std::vector<uint8_t>& buf);
 
 private:
-  std::vector<std::complex<double>> buf_;
+  std::vector<std::complex<float>> buf_;
 };
 
 #endif  // DSP_IQCONVERTER_H
