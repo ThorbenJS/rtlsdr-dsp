@@ -19,6 +19,7 @@ private:
   std::vector<float> taps_;
   std::size_t decimation_count_;
   std::vector<T> buf_history_;
+  std::vector<T> buf_;
 };
 
 #endif  // DSP_LOW_PASS_FILTER_H

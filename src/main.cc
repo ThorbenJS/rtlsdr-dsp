@@ -4,6 +4,7 @@
 #include <iostream>
 #include "sample_stream.h"
 #include "device.h"
+#include "iq_converter.h"
 
 int main() {
   auto dongle = Device(0);
@@ -19,4 +20,8 @@ int main() {
   std::cout << "Testing sample streaming" << "\n";
   auto streamer = SampleStream(dongle);
   std::cout << streamer.Start();
+  auto buf = streamer.GetStream();
+  auto iq_converter = IqConverter();
+  iq_converter.Process(buf);
+
 }
