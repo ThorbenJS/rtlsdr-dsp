@@ -8,7 +8,8 @@
 class SampleStream {
 public:
   explicit SampleStream(Device& device);
-
+  // Calling .Start() blocks the thread it's called in so it's a good idea to make it have a
+  // thread of its own.
   int Start();
 
   [[nodiscard]] int Stop() const;

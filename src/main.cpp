@@ -2,10 +2,16 @@
 #include <rtl-sdr.h>
 
 #include <iostream>
-#include "sample_stream.h"
-#include "device.h"
-#include "iq_converter.h"
+#include <thread>
 
+#include "device.h"
+#include "frequency_shifter.h"
+#include "iq_converter.h"
+#include "sample_stream.h"
+
+namespace std {
+class thread;
+}
 int main() {
   auto dongle = Device(0);
   std::cout << dongle.GetManufacturer() << "\n" << dongle.GetProduct() << "\n"
@@ -18,10 +24,11 @@ int main() {
     throw std::logic_error("Setting sample rate failed");
   }
   std::cout << "Testing sample streaming" << "\n";
-  auto streamer = SampleStream(dongle);
-  std::cout << streamer.Start();
-  auto buf = streamer.GetStream();
+  auto stream = SampleStream(dongle);
   auto iq_converter = IqConverter();
-  iq_converter.Process(buf);
-
+  auto freq_shifter = FrequencyShifter(static_cast<float>(dongle.GetCenterFreq()),
+                              94'300'000,
+                                      dongle.GetSampleRate());
+  // Creating thread for running the sample streaming separate from other program functions.
+  std::jthread stream_thread([&stream] { stream.Start(); });
 }

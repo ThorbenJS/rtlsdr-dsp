@@ -1,21 +1,23 @@
 # The one program. Add each new .cc file to this list.
 add_executable(dsp
-  main.cc
-  device.cc
-  sample_stream.cc
-        miniaudio.cc
-        sample_radio.cc
+        main.cpp
+        device.cpp
+        sample_stream.cpp
+        miniaudio.cpp
+        sample_radio.cpp
         sample_radio.h
-        iq_converter.cc
+        iq_converter.cpp
         iq_converter.h
-        frequency_shifter.cc
+        frequency_shifter.cpp
         frequency_shifter.h
-        signal_visualizer.cc
+        signal_visualizer.cpp
         signal_visualizer.h
-        low_pass_filter.cc
+        low_pass_filter.cpp
         low_pass_filter.h
-        utility.cc
+        utility.cpp
         utility.h
+        buffer_queue.cpp
+        buffer_queue.h
 )
 
 # Headers are included by their path from the repo root: #include "src/device.h"

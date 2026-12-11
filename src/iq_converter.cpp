@@ -2,8 +2,9 @@
 // Created by thorsundell on 1.12.2026.
 //
 
-#include <complex>
 #include "iq_converter.h"
+
+#include <complex>
 
 std::vector<std::complex<float>>& IqConverter::Process(
   const std::vector<uint8_t>& buf) {
