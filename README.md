@@ -18,6 +18,11 @@ This is a personal hobby project aimed at learning digital signal processing (DS
   Publishing, 1999. [Online]. Available: https://www.dspguide.com
 - **[PySDR]** M. Lichtman, *PySDR: A Guide to SDR and DSP using Python*.
   [Online]. Available: https://pysdr.org
+- **[Williams]** A. Williams, *C++ Concurrency in Action*, 2nd ed. Shelter
+  Island, NY: Manning, 2019.
+- **[OSTEP]** R. H. Arpaci-Dusseau and A. C. Arpaci-Dusseau, *Operating
+  Systems: Three Easy Pieces*, v1.10. Madison, WI: Arpaci-Dusseau Books,
+  2023. [Online]. Available: https://pages.cs.wisc.edu/~remzi/OSTEP/
 
 
 ## Setup (Ubuntu)
