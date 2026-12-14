@@ -13,15 +13,15 @@
 // shift in a signal. Overwrites the memory of the input buffer with the new modified values.
 class FrequencyShifter {
 public:
-  FrequencyShifter(float center_hz,
-    float source_hz,
+  FrequencyShifter(uint32_t center_hz,
+    uint32_t source_hz,
     uint32_t sample_rate);
 
   void Process(std::span<std::complex<float>>& in) const;
 
 private:
-  float center_hz_;
-  float source_hz_;
+  uint32_t center_hz_;
+  uint32_t source_hz_;
   uint32_t sample_rate_hz_;
 };
 

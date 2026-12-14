@@ -18,6 +18,7 @@ add_executable(dsp
         utility.h
         buffer_queue.cpp
         buffer_queue.h
+        options.h
 )
 
 # Headers are included by their path from the repo root: #include "src/device.h"

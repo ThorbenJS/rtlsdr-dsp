@@ -5,15 +5,15 @@
 #include "frequency_shifter.h"
 
 FrequencyShifter::FrequencyShifter(
-  const float center_hz,
-  const float source_hz,
+  const uint32_t center_hz,
+  const uint32_t source_hz,
   const uint32_t sample_rate_hz)
   : center_hz_(center_hz), source_hz_(source_hz), sample_rate_hz_(sample_rate_hz) {  }
 
 
 void FrequencyShifter::Process(
   std::span<std::complex<float>>& in) const {
-  const float freq_offset = source_hz_ - center_hz_;
+  const uint32_t freq_offset = source_hz_ - center_hz_;
   for (std::size_t n = 0; n < in.size(); n++) {
     // Theta is the angle by which the original sample is rotated towards 0Hz.
     float theta = 2.0f * std::numbers::pi * freq_offset * static_cast<float>(n) / sample_rate_hz_;
