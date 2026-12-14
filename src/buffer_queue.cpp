@@ -4,11 +4,11 @@
 
 #include "buffer_queue.h"
 
-void BufferQueue::Push(std::vector<uint8_t>& buffer) {
+void BufferQueue::Push(std::vector<uint8_t>& in) {
   std::scoped_lock lock(mutex_);
   if (queue_.size() >= kMaxBuffers) {
     queue_.pop_front();
-    queue_.push_back(buffer);
+    queue_.push_back(in);
   }
   ready_.notify_one();
 }

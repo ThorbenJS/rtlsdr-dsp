@@ -1,7 +1,8 @@
-#include "src/sample_stream.h"
 
-#include <iostream>
-#include <vector>
+#include <span>
+#include "src/sample_stream.h"
+#include "buffer_queue.h"
+
 
 SampleStream::SampleStream(Device& device)
   : device_(std::move(device)) {}
@@ -14,12 +15,12 @@ int SampleStream::Start() {
 
 int SampleStream::Stop() const { return device_.CancelAsync(); }
 
-std::vector<uint8_t>& SampleStream::GetStream() { return sample_buffer_; }
-
 void SampleStream::OnSample(unsigned char* buf, uint32_t len, void* ctx) {
   // Turn ctx back into "this".
   auto* self = static_cast<SampleStream*>(ctx);
-  self->sample_buffer_.resize(len);
-  self->sample_buffer_.assign(buf, buf + len);
-  std::cout << self->sample_buffer_.size() << std::endl;
+  std::span<const uint8_t> received(buf, len);
+  std::vector<uint8_t> out(received.begin(), received.end());
+  self->queue_.Push(out);
+
+
 }

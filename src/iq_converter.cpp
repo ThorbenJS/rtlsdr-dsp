@@ -6,7 +6,7 @@
 
 #include <complex>
 
-std::vector<std::complex<float>>& IqConverter::Process(
+std::span<std::complex<float>>& IqConverter::Process(
   const std::vector<uint8_t>& buf) {
   buf_.resize(buf.size() / 2);
   for (std::size_t n = 0; n < buf_.size(); n++) {
@@ -15,5 +15,6 @@ std::vector<std::complex<float>>& IqConverter::Process(
     std::complex converted(i, q);
     buf_[n] = converted;
   }
-  return buf_;
+  std::span out(buf_);
+  return out;
 }

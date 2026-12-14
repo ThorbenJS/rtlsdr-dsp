@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <deque>
 #include <mutex>
+#include <span>
 #include <vector>
 
 // A queue for sample buffers that can be pushed to and popped from. Uses mutex/locks since multiple
@@ -16,7 +17,7 @@ class BufferQueue {
 public:
   BufferQueue() = default;
 
-  void Push(std::vector<uint8_t>& buffer);
+  void Push(std::vector<uint8_t>& in);
 
   bool Pop(std::vector<uint8_t>& out);
 

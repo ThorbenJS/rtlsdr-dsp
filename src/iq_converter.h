@@ -6,6 +6,7 @@
 #define DSP_IQCONVERTER_H
 #include <complex>
 #include <cstdint>
+#include <span>
 #include <vector>
 
 // Takes a buffer of I/Q samples (std::vector) and turns it into a vector of
@@ -15,7 +16,7 @@ class IqConverter {
 public:
   IqConverter() = default;
 
-  std::vector<std::complex<float>>& Process(const std::vector<uint8_t>& buf);
+  std::span<std::complex<float>>& Process(const std::vector<uint8_t>& buf);
 
 private:
   std::vector<std::complex<float>> buf_;

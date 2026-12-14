@@ -3,16 +3,17 @@
 
 #include <iostream>
 #include <thread>
-
 #include "device.h"
 #include "frequency_shifter.h"
 #include "iq_converter.h"
 #include "sample_stream.h"
+#include "CLI11.hpp"
+
 
 namespace std {
 class thread;
 }
-int main() {
+int main(int argc, char** argv) {
   auto dongle = Device(0);
   std::cout << dongle.GetManufacturer() << "\n" << dongle.GetProduct() << "\n"
   << dongle.GetSerial() << "\n";

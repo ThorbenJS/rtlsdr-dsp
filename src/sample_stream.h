@@ -2,8 +2,8 @@
 #define DSP_SRC_SAMPLE_STREAM_H_
 
 #include <vector>
-
 #include "device.h"
+#include "buffer_queue.h"
 
 class SampleStream {
 public:
@@ -14,11 +14,11 @@ public:
 
   [[nodiscard]] int Stop() const;
 
-    std::vector<uint8_t>& GetStream();
-
 private:
   Device device_;
- std::vector<uint8_t> sample_buffer_;
+  std::vector<uint8_t> sample_buffer_;
+  BufferQueue queue_;
+
 
   static void OnSample(unsigned char *buf, uint32_t len, void *ctx);
 };
