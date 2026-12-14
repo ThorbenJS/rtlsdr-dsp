@@ -23,6 +23,8 @@ This is a personal hobby project aimed at learning digital signal processing (DS
 - **[OSTEP]** R. H. Arpaci-Dusseau and A. C. Arpaci-Dusseau, *Operating
   Systems: Three Easy Pieces*, v1.10. Madison, WI: Arpaci-Dusseau Books,
   2023. [Online]. Available: https://pages.cs.wisc.edu/~remzi/OSTEP/
+- **[CLIG]** A. Prasad, B. Firshman, C. Tashian, and E. Parish, *Command
+  Line Interface Guidelines*. [Online]. Available: https://clig.dev
 
 
 ## Setup (Ubuntu)

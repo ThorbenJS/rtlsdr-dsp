@@ -20,6 +20,8 @@ public:
 
   bool Pop(std::vector<uint8_t>& out);
 
+  void Stop();
+
 private:
   static constexpr size_t kMaxBuffers = 32;
   std::mutex mutex_;
