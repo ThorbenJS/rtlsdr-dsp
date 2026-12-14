@@ -27,8 +27,17 @@ target_include_directories(dsp PRIVATE ${PROJECT_SOURCE_DIR})
 # SYSTEM hides their warnings so -Wall/-Wpedantic only report on our code.
 target_include_directories(dsp SYSTEM PRIVATE ${PROJECT_SOURCE_DIR}/external)
 
+# Threads: std::thread/jthread and miniaudio's audio thread.
+# CMAKE_DL_LIBS + m: miniaudio loads audio backends with dlopen and uses libm.
+find_package(Threads REQUIRED)
+
 # Add PkgConfig::FFTW (single-precision fftw3f) once the code needs FFTs.
-target_link_libraries(dsp PRIVATE dsp_options PkgConfig::RTLSDR)
+target_link_libraries(dsp PRIVATE
+        dsp_options
+        PkgConfig::RTLSDR
+        Threads::Threads
+        ${CMAKE_DL_LIBS}
+        m)
 
 # Put the binary at build/<preset>/dsp.
 set_target_properties(dsp PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
