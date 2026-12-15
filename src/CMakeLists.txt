@@ -12,8 +12,8 @@ add_executable(dsp
         frequency_shifter.h
         signal_visualizer.cpp
         signal_visualizer.h
-        low_pass_filter.cpp
-        low_pass_filter.h
+        filter.cpp
+        filter.h
         utility.cpp
         utility.h
         buffer_queue.cpp

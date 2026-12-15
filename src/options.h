@@ -14,6 +14,7 @@
 
 struct Options {
   uint32_t source_hz = 94'300'000;
+  
   std::string version = "dsp 0.1";
 };
 

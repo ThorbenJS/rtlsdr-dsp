@@ -19,8 +19,8 @@ void SampleStream::OnSample(unsigned char* buf, uint32_t len, void* ctx) {
   // Turn ctx back into "this".
   auto* self = static_cast<SampleStream*>(ctx);
   std::span<const uint8_t> received(buf, len);
-  std::vector<uint8_t> out(received.begin(), received.end());
+  // Yeah not the most optimal way, because it keeps allocating new vectors but works and is good
+  // enough for now.
+  std::vector out(received.begin(), received.end());
   self->queue_.Push(out);
-
-
 }

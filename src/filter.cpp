@@ -2,7 +2,7 @@
 // Created by thorsundell on 3.12.2026.
 //
 
-#include "low_pass_filter.h"
+#include "filter.h"
 
 template <typename T>
 FIRfilter<T>::FIRfilter(const std::vector<float>& taps, std::size_t decimation_count)

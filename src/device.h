@@ -13,7 +13,7 @@ struct DeviceCloser {
   }
 };
 
-// This is a wrapper class for wrapping the functionalities of the
+// RAII wrapper class for wrapping the functionalities of the
 // rtlsdr C library under a single Device object.
 class Device {
 public:
