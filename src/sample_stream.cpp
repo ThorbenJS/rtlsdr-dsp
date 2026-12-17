@@ -16,11 +16,13 @@ int SampleStream::Start() {
 int SampleStream::Stop() const { return device_.CancelAsync(); }
 
 void SampleStream::OnSample(unsigned char* buf, uint32_t len, void* ctx) {
-  // Turn ctx back into "this".
+  // turn ctx back into "this".
   auto* self = static_cast<SampleStream*>(ctx);
   std::span<const uint8_t> received(buf, len);
-  // Yeah not the most optimal way, because it keeps allocating new vectors but works and is good
+  // yeah not the most optimal way, because it keeps allocating new vectors but works and is good
   // enough for now.
   std::vector out(received.begin(), received.end());
   self->queue_.Push(out);
 }
+
+BufferQueue& SampleStream::GetQueue() { return queue_; }

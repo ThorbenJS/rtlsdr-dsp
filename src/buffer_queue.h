@@ -11,7 +11,7 @@
 #include <span>
 #include <vector>
 
-// A queue for sample buffers that can be pushed to and popped from. Uses mutex/locks since multiple
+// a queue for sample buffers that can be pushed to and popped from. Uses mutex/locks since multiple
 // threads may use the same BufferQueue object.
 class BufferQueue {
 public:
