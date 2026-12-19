@@ -15,7 +15,9 @@ public:
 
   std::span<std::complex<float>>& Process(std::span<std::complex<float>>& in);
 
-  static std::vector<float>& MakeLowPass(size_t num_taps, uint32_t cutoff_hz, uint32_t sample_rate);
+  static std::vector<float> MakeLowPass(size_t num_taps, uint32_t cutoff_hz, uint32_t sample_rate);
+
+  static double Sinc(double x);
 
 private:
   std::vector<float> taps_;

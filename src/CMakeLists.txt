@@ -33,9 +33,11 @@ target_include_directories(dsp SYSTEM PRIVATE ${PROJECT_SOURCE_DIR}/external)
 # CMAKE_DL_LIBS + m: miniaudio loads audio backends with dlopen and uses libm.
 find_package(Threads REQUIRED)
 
+# imgui: Dear ImGui + ImPlot + GLFW/OpenGL3 backends (brings GLFW and OpenGL along).
 # Add PkgConfig::FFTW (single-precision fftw3f) once the code needs FFTs.
 target_link_libraries(dsp PRIVATE
         dsp_options
+        imgui
         PkgConfig::RTLSDR
         Threads::Threads
         ${CMAKE_DL_LIBS}

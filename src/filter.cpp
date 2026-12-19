@@ -29,7 +29,30 @@ std::span<std::complex<float>>& FIRfilter::Process(std::span<std::complex<float>
   return out;
 }
 
-std::vector<float>& FIRfilter::MakeLowPass(size_t num_taps, uint32_t cutoff_hz,
+// function that returns the taps of a lowpass filter.
+std::vector<float> FIRfilter::MakeLowPass(size_t num_taps, uint32_t cutoff_hz,
                                            uint32_t sample_rate) {
-  
+  auto N = static_cast<double>(num_taps);
+  std::vector<float> taps(num_taps);
+  auto f = static_cast<double>(cutoff_hz) / static_cast<double>(sample_rate);
+  float taps_sum = 0;
+  for (size_t k = 0; k < num_taps; k++) {
+    auto m = static_cast<double>(k) - ((N - 1) / 2);
+    auto ideal = 2 * f * Sinc(2 * f * m);
+    auto window = 0.54 - 0.46 * std::cos(2 * std::numbers::pi * static_cast<double>(k) / (N - 1));
+    taps[k] = static_cast<float>(ideal * window);
+    taps_sum += taps[k];
+  }
+  // normalize the taps.
+  for (size_t k = 0; k < num_taps; k++) {
+    taps[k] /= taps_sum;
+  }
+  return taps;
+}
+
+double FIRfilter::Sinc(const double x) {
+  if (x == 0.0) {
+    return 1.0;
+  }
+  return std::sin(std::numbers::pi * x) / (std::numbers::pi * x);
 }
