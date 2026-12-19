@@ -10,6 +10,7 @@
 #include "sample_stream.h"
 #include "frequency_shifter.h"
 #include "filter.h"
+#include "demodulator.h"
 #include "imgui/imgui.h"
 #include "imgui/backends/imgui_impl_glfw.h"
 #include "imgui/backends/imgui_impl_opengl3.h"
@@ -41,6 +42,9 @@ int main(int argc, char** argv) {
   IqConverter iq_converter{};
   FrequencyShifter frequency_shifter{center_hz, source_hz, sample_rate};
   const auto taps = FIRfilter::MakeLowPass(199, 240'000, 2'400'000);
+  FIRfilter filter1{taps};
+  Demodulator demodulator;
+
 
   std::jthread thread_stream([&] { stream.Start(); });
 
@@ -50,7 +54,10 @@ int main(int argc, char** argv) {
     while (stream.GetQueue().Pop(raw)) {
       auto converted = iq_converter.Process(raw);
       frequency_shifter.Process(converted); // doesn't return anything just overwrites.
-      auto filtered_and_decimated = NULL;
+      auto filtered = filter1.Process(converted);
+      demodulator.Process(filtered);
+      
+
     }
 
   });
